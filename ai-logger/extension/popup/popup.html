@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Logger</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Logger</h1>
+      <div id="status" class="status disconnected">
+        <span class="status-dot"></span>
+        <span class="status-text">接続確認中...</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="toggle-section">
+        <label class="toggle">
+          <input type="checkbox" id="enabled" checked>
+          <span class="slider"></span>
+          <span class="label">ログ記録を有効化</span>
+        </label>
+      </section>
+
+      <section class="services">
+        <h2>対象サービス</h2>
+        <label class="checkbox">
+          <input type="checkbox" id="logChatGPT" checked>
+          <span>ChatGPT</span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="logGemini" checked>
+          <span>Gemini</span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="logClaude" checked>
+          <span>Claude</span>
+        </label>
+      </section>
+
+      <section class="server-config">
+        <h2>サーバー設定</h2>
+        <div class="input-group">
+          <label for="serverUrl">サーバーURL:</label>
+          <input type="text" id="serverUrl" value="http://127.0.0.1:8788" placeholder="http://127.0.0.1:8788">
+        </div>
+      </section>
+
+      <section class="stats">
+        <h2>統計</h2>
+        <div class="stat-item">
+          <span class="stat-label">待機中のログ:</span>
+          <span id="queueLength" class="stat-value">0</span>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="saveBtn" class="btn primary">設定を保存</button>
+        <button id="testBtn" class="btn secondary">接続テスト</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>ログ保存先: <code>logs/</code></p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
